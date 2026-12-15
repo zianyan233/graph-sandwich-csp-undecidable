@@ -20,5 +20,7 @@
     }
   ],
   "verification": "Lean 4.33.1 checks the bounded point-determining obstruction compiler, transfer under cofinality, and abstract tile-guard lemmas; the full tiling reduction is in the paper.",
-  "aiDisclosure": "AI tools assisted research, writing and verification; independent internal review is not external peer review."
+  "aiDisclosure": "AI tools assisted research, writing and verification; independent internal review is not external peer review.",
+  "doi": "10.5281/zenodo.25222656",
+  "zenodoDoi": "10.5281/zenodo.25222656"
 }
