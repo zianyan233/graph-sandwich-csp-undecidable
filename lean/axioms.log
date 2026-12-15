@@ -1,5 +1,3 @@
-✔ [1626/1628] Built Sandwich (3.4s)
-Build completed successfully (1628 jobs).
 'Sandwich.sep_pd' depends on axioms: [propext, Quot.sound]
 'Sandwich.small_pd_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Sandwich.compiler_correct' depends on axioms: [propext, Classical.choice, Quot.sound]

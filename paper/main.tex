@@ -10,7 +10,7 @@
 \DeclareMathOperator{\SP}{SP}
 \DeclareMathOperator{\CSP}{CSP}
 \title{Recognizing Graph Sandwich CSPs Is Undecidable}
-\author{Lane 18 --- Research note}
+\author{Yuanhongde Wang\\{\small\href{https://orcid.org/0009-0002-0915-1481}{ORCID: 0009-0002-0915-1481}}}
 \date{15 December 2026}
 \begin{document}
 \maketitle
@@ -62,6 +62,11 @@ Call a not necessarily injective function a \emph{strong map} if
 it preserves and reflects adjacency on all pairs. Such a map with a
 point-determining domain is injective, since two vertices with the
 same image have the same open neighborhood.
+
+We give an explicit graph version of the blow-up construction of
+Bodirsky and Guzm\'an-Pro~\cite[full version, Lemma~5.1]{BGP-ESO};
+see also Hell and Hern\'andez-Cruz~\cite[Propositions~3--4]{HHC}
+on full homomorphisms and vertex duplication.
 
 For a finite list $F$, compute $F^{\mathrm{pd}}$ as follows. For each
 $A\in F$ on $n$ vertices, enumerate all labelled graphs $H$ on
@@ -148,8 +153,19 @@ For a tiling instance $T$, start with Braunfeld's constraints
 Use his partition of the vertices into colours, with an additional
 dummy colour not used in any of the constraints (other than the
 partition and the wheel exclusions). For associations $\tau_i$
-use simple tile paths as in the canonical model, that is, no
-repeated vertices in the finite witness. Forbid edges between two
+use simple tile paths as in the canonical model; distinct witnesses
+may overlap. Write $d\ge1$ for the number of tile types. A full path
+at $h\in G^1$ is a simple path $h,t_1,\ldots,t_d$ with all $t_i\in T^1$;
+it need not be induced. Take $g,g'\in G^0$ and $h,h'\in G^1$.
+In (8), for each pair of grid origins $g,h$ and \emph{each} full
+path at $h$, require $gt_i\in E$ for some $i$ on that path.
+In (9), whenever $g$ is adjacent to a tile associated with $h$
+and $g',h'$ are successors of $g,h$ in the same direction, require for
+\emph{each} full path $h',t'_1,\ldots,t'_d$ at $h'$ that
+$g't'_i\in E$ for some $i$ on that path. The index may depend
+on the path; a tile elsewhere does not suffice.
+
+Forbid edges between two
 $G^0$ vertices. Also forbid edges between two distinct $T^1$
 vertices both associated with a tile of type $i$, for each $i$:
 more precisely, forbid
@@ -270,15 +286,17 @@ effective many-one reduction, proving Theorem~\ref{main}.
 
 \paragraph{Verification scope.}
 Lean formalizes the quotient, the bounded point-determining
-extension, the correctness of the new obstruction compiler, and
+extension, the correctness of the graph obstruction compiler, and
 the joint-embedding transfer with point-determining cofinality.
 It also checks the abstract triangle argument for the tile guard.
 The guarded tiling step is proved above using Braunfeld's framework;
 it and the published sandwich/CSP characterization are not claimed
-as formalized. A standard-library Python implementation
+as formalized. The nine Lean checks are not an end-to-end formalization of the tiling input. A standard-library Python implementation
 replays the construction on finite test cases.
 
-\begin{thebibliography}{2}
+This preprint used AI assistance in research, writing and verification. The internal verification was not external peer review.
+
+\begin{thebibliography}{4}
 \bibitem{BGP}
 M.~Bodirsky and S.~Guzm\'an-Pro.
 \newblock A CSP approach to Graph Sandwich Problems.
@@ -293,5 +311,18 @@ S.~Braunfeld.
 21(2), 2019.
 \newblock \href{https://doi.org/10.23638/DMTCS-21-2-9}{DOI};
 \href{https://arxiv.org/html/1903.11932\#S4}{authors' full text, \S4}.
+
+\bibitem{BGP-ESO}
+M.~Bodirsky and S.~Guzm\'an-Pro.
+\newblock On the Computational Power of Extensional ESO.
+\newblock In \emph{Proceedings of LICS 2026}, LIPIcs 380, pp.~20:1--20:26.
+\newblock \href{https://doi.org/10.4230/LIPIcs.LICS.2026.20}{DOI};
+\href{https://arxiv.org/pdf/2511.08515v1\#page=16}{full version, Lemma~5.1}.
+
+\bibitem{HHC}
+P.~Hell and C.~Hern\'andez-Cruz.
+\newblock Full homomorphisms to graph classes.
+\newblock \href{https://arxiv.org/pdf/2608.12782v1\#page=4}{arXiv:2608.12782v1},
+2026, \S2.
 \end{thebibliography}
 \end{document}

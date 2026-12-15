@@ -1,4 +1,3 @@
-/.codex-tasks/
 /lean/.lake/
 /verification/__pycache__/
 /paper/*.aux

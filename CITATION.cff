@@ -3,7 +3,9 @@ message: "If you use this research note or its verification artifacts, cite this
 type: software
 title: "Recognizing Graph Sandwich CSPs Is Undecidable"
 authors:
-  - name: "Lane 18 research contributors"
+  - family-names: Wang
+    given-names: Yuanhongde
+    orcid: "https://orcid.org/0009-0002-0915-1481"
 version: "1.0.0"
 date-released: 2026-12-15
 license: MIT

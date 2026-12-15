@@ -1,0 +1,24 @@
+{
+  "title": "Recognizing Graph Sandwich CSPs Is Undecidable",
+  "authors": [
+    {
+      "name": "Yuanhongde Wang",
+      "orcid": "0009-0002-0915-1481"
+    }
+  ],
+  "date": "2026-12-15",
+  "status": "preprint",
+  "version": "1.0.0",
+  "license": "MIT",
+  "pdf": "paper/main.pdf",
+  "tex": "paper/main.tex",
+  "abstract": "It is undecidable, from a finite list of forbidden induced subgraphs, whether the corresponding graph sandwich decision language is the CSP of a fixed, possibly infinite, two-edge-coloured template. The result holds even when all obstructions are point-determining.",
+  "problemSources": [
+    {
+      "label": "SODA 2026 · Bodirsky–Guzmán-Pro, full version §10, second question",
+      "url": "https://arxiv.org/html/2510.09128v2#S10"
+    }
+  ],
+  "verification": "Lean 4.33.1 checks the bounded point-determining obstruction compiler, transfer under cofinality, and abstract tile-guard lemmas; the full tiling reduction is in the paper.",
+  "aiDisclosure": "AI tools assisted research, writing and verification; independent internal review is not external peer review."
+}
