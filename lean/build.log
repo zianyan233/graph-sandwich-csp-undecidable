@@ -1,0 +1,11 @@
+✔ [1626/1628] Built Sandwich (3.4s)
+Build completed successfully (1628 jobs).
+'Sandwich.sep_pd' depends on axioms: [propext, Quot.sound]
+'Sandwich.small_pd_extension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sandwich.compiler_correct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sandwich.jep_lifts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sandwich.jep_reflects' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sandwich.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sandwich.pd_of_private_blocks' does not depend on any axioms
+'Sandwich.no_new_triangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Sandwich.same_type_guard_wedge' depends on axioms: [propext]

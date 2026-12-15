@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Forb}{Forb}
+\DeclareMathOperator{\SP}{SP}
+\DeclareMathOperator{\CSP}{CSP}
+\title{Recognizing Graph Sandwich CSPs Is Undecidable}
+\author{Lane 18 --- Research note}
+\date{15 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bodirsky and Guzm\'an-Pro ask whether an algorithm can decide,
+from a finite list of forbidden induced subgraphs, if the resulting
+graph sandwich problem is a constraint satisfaction problem.
+We prove that no such algorithm exists, even when all forbidden
+graphs are point-determining. The reduction replaces each obstruction
+on $n$ vertices by finitely many point-determining extensions on at
+most $n+n^2$ vertices, and uses the wheel-decorated graphs in
+Braunfeld's joint-embedding reduction.
+\end{abstract}
+
+All graphs used as inputs are finite, undirected, simple and loopless.
+An embedding preserves both adjacency and nonadjacency and is injective.
+Write $A\hookrightarrow B$ for the existence of an embedding.
+For a family $F$, let $\Forb(F)$ consist of graphs into which no
+member of $F$ embeds. A class has the joint embedding property (JEP)
+if every two of its members embed in a third. A sandwich instance
+prescribes some pairs to be edges, some to be nonedges, and leaves
+the other pairs unspecified. For a class $\mathcal C$, its sandwich
+language $\SP(\mathcal C)$ accepts exactly when the instance has a completion
+in $\mathcal C$. In the question of \cite[\S10]{BGP}, being a CSP
+means equality of this language with the homomorphism language of
+a fixed two-edge-coloured template, possibly infinite, not mere
+polynomial-time reducibility to a CSP.
+
+\begin{theorem}\label{main}
+There is no algorithm deciding, from a finite list $F$ of forbidden
+induced subgraphs, whether $\SP(\Forb(F))$ is a CSP. This remains
+undecidable for lists consisting of point-determining graphs.
+\end{theorem}
+
+\section{Compiling the obstructions}
+
+Two vertices are false twins if they are distinct and have equal
+open neighborhoods. A point-determining graph has no false twins.
+Quotient $G$ by equality of open neighborhoods, writing
+$Q(G)$ for the result. No two adjacent vertices are identified, and
+adjacency between classes is well defined: changing either
+representative preserves adjacency, using symmetry for the second
+one. The quotient map preserves and reflects adjacency, even if it
+identifies vertices. Selecting one representative per class embeds
+$Q(G)$ back into $G$. Moreover $Q(G)$ is point-determining:
+if two classes have the same neighbors, then their representatives
+have the same neighbors in $G$ by pulling adjacency back.
+Call a not necessarily injective function a \emph{strong map} if
+it preserves and reflects adjacency on all pairs. Such a map with a
+point-determining domain is injective, since two vertices with the
+same image have the same open neighborhood.
+
+For a finite list $F$, compute $F^{\mathrm{pd}}$ as follows. For each
+$A\in F$ on $n$ vertices, enumerate all labelled graphs $H$ on
+$0,\ldots,n+n^2$ vertices; keep $H$ if it is point-determining and
+$A\hookrightarrow H$. Take the union of the resulting lists.
+Testing either condition uses finite search.
+
+\begin{lemma}\label{comp}
+For every $G$,
+\[
+ G\in\Forb(F^{\mathrm{pd}})
+ \quad\Longleftrightarrow\quad Q(G)\in\Forb(F).
+\]
+Equivalently, $G$ belongs to $\Forb(F^{\mathrm{pd}})$ if and only if
+there is a strong map from $G$ to a member of $\Forb(F)$.
+\end{lemma}
+\begin{proof}
+If $Q(G)\in\Forb(F)$, an embedding $H\hookrightarrow G$ of a
+retained graph $H$ would compose with the quotient map to give a
+strong map. Since $H$ is point-determining this map is injective, so
+some member of $F$ would embed into $Q(G)$.
+
+Conversely, suppose $A\in F$ embeds in $Q(G)$ and let $S$ be its
+image. For each ordered pair of distinct vertices in $S$, choose
+one vertex of $Q(G)$ witnessing the inequality of their open
+neighborhoods. Let $U$ be the subgraph of $Q(G)$ induced by $S$ and
+the chosen witnesses. It has at most $n+n^2$ vertices. All vertices
+of $S$ remain distinct in $Q(U)$ by the selected witnesses.
+Thus $A\hookrightarrow Q(U)$, and $Q(U)$ is point-determining of
+order at most $n+n^2$. Choosing representatives shows
+$Q(U)\hookrightarrow U\hookrightarrow Q(G)\hookrightarrow G$.
+The enumerated family contains a labelled copy of $Q(U)$, so $G$
+is not $F^{\mathrm{pd}}$-free. The argument includes $n=0$.
+
+For the equivalent formulation, the quotient itself supplies a
+strong map when $Q(G)\in\Forb(F)$. Conversely, compose a representative
+embedding $Q(G)\hookrightarrow G$ with the given strong map.
+Its domain is point-determining, so the composite is an embedding;
+$\Forb(F)$ is hereditary.
+\end{proof}
+
+\section{Transferring joint embedding}
+
+A subclass is cofinal under embeddings if every graph in the larger
+class embeds in one of its members. Set $\mathcal C=\Forb(F)$
+and $\mathcal D=\Forb(F^{\mathrm{pd}})$.
+
+\begin{proposition}\label{transfer}
+If $\mathcal C$ has JEP, then $\mathcal D$ has JEP.
+If the point-determining members of $\mathcal C$ are cofinal in
+$\mathcal C$, the converse holds.
+\end{proposition}
+\begin{proof}
+For $G_1,G_2\in\mathcal D$, take strong maps into $Q(G_1),Q(G_2)$.
+Use an induced joint embedding of these two quotients in a member
+$K$ of $\mathcal C$. On the disjoint union of the vertex sets of
+$G_1,G_2$, put an edge just when the two images in $K$ are adjacent.
+Within each factor this gives exactly the original adjacency,
+and the resulting graph maps strongly to $K$, so lies in $\mathcal D$.
+
+Conversely, extend any two members of $\mathcal C$ to
+point-determining members $P_1,P_2$ of $\mathcal C$. By
+Lemma~\ref{comp} these belong to $\mathcal D$. Embed them into a
+joint $J\in\mathcal D$ and compose with its quotient map. Each
+composition is injective because its domain is point-determining.
+Thus $Q(J)\in\mathcal C$ witnesses joint embedding of the
+$P_i$ and hence of the original pair.
+\end{proof}
+
+\section{Braunfeld's construction and the conclusion}
+
+We use Braunfeld's tiling construction \cite[\S\S2--4]{Braunfeld},
+with an extra finite guard detailed below. This avoids relying on
+the assertion in the proof of his Theorem~4.17 that the coloured
+joint-embedding procedure creates no triangle. In the one-type
+case, the original constraints allow one tile at each of several
+different $G^1$ grid origins, with the tiles inducing an odd cycle.
+The added edges from one $G^0$ grid origin to those tiles can
+then create a coding wheel.
+
+\paragraph{The guarded coloured class.}
+For a tiling instance $T$, start with Braunfeld's constraints
+(1)--(9) in \S3.4, using the coding paths of \S3.3.
+Use his partition of the vertices into colours, with an additional
+dummy colour not used in any of the constraints (other than the
+partition and the wheel exclusions). For associations $\tau_i$
+use simple tile paths as in the canonical model, that is, no
+repeated vertices in the finite witness. Forbid edges between two
+$G^0$ vertices. Also forbid edges between two distinct $T^1$
+vertices both associated with a tile of type $i$, for each $i$:
+more precisely, forbid
+\[
+ t\ne t',\qquad tt'\in E,\qquad \tau_i(h,t),\qquad \tau_i(h',t')
+\]
+for any $G^1$ vertices $h,h'$ (possibly equal). Finally forbid
+all coloured copies of the finitely many coding wheels
+$W_{2i+5}$ for the colours in use. These are finite induced
+obstruction lists: for the new guard, enumerate all possible
+identifications and adjacencies of the two bounded-length tile
+path witnesses and their endpoints. The constraints in \S3.4
+likewise inspect bounded configurations for each fixed $T$.
+
+The two canonical coloured grid models from Braunfeld's \S3.6
+remain admissible on every finite induced subgraph. They are
+triangle-free, their grid vertices are independent, and their
+tile paths are private with consecutive distinct tile types.
+A joint embedding of the finite models for a square of side $m$
+still yields a valid tiling of the square: constraint~(8) puts
+a tile at the origin, constraint~(9) propagates to each
+horizontal and vertical successor along the square, and
+constraint~(7) enforces the local rules. In the embedded
+canonical $G^1$ model each tile vertex retains its type and
+associated grid vertex by (5)--(6). This argument for every $m$
+gives a tiling of $\mathbb N^2$ by K\H{o}nig's lemma, applied to
+the finitely branching tree of consistent square tilings.
+
+Conversely, given a tiling $\theta$, use the same cross-factor
+edge rule as in \S3.7: a $G^0$ point $g$ of coordinates $(a,b)$
+in one factor is joined to every $T^1$ vertex in the other
+factor associated with type $\theta(a,b)$ at a $G^1$ point
+of the same coordinates. Here coordinates are along the coded
+paths from the origins; (2)--(4) ensure that defined coordinates
+are unique. Cross edges do not change any coordinate, tile
+type or association. Braunfeld's checks (Lemmas~3.6--3.9)
+of (1)--(9) apply to this same rule: (1)--(6) are unchanged
+or are violations confined to one factor; for (7) a new
+violation would use two cross edges in the same direction across
+the two factors, with types prescribed by $\theta$ at neighboring
+coordinates. For (8), opposite-factor origins have matching
+coordinates $(0,0)$ and a full tileset includes the prescribed type.
+For (9), if the witnessing tile edge is new, the corresponding
+horizontal or vertical successors have matching coordinates,
+so the rule also adds an edge to the required full tileset;
+if the edge is old, that configuration lies in one factor.
+The dummy and grid-independence restrictions are unchanged.
+The additional guard is also unchanged: tile adjacency and
+associations are unchanged. Any triangle using a cross edge
+uses exactly two cross edges. If they meet at a tile vertex,
+the third edge would join two $G^0$ vertices. If they meet at a
+$G^0$ vertex, the third edge would join two tiles of the same
+selected type. Both are forbidden. Every edge of a wheel lies
+in a triangle, so a coding wheel cannot use a new edge;
+a connected wheel without new edges would already be in
+one factor, where it is forbidden. This proves the guarded
+coloured class has JEP exactly when $T$ is tileable.
+
+\paragraph{The pure graph class.}
+Apply Braunfeld's effective translation in
+Lemmas~4.13--4.14 to the guarded list: attach one private coding
+wheel at each coloured vertex with its hub identified with
+that vertex, and use the local obstructions
+$\mathcal H_1,\mathcal H_2$ of Definition~4.11. Thus $F_T$ is the
+union of the wheel encodings of the coloured obstructions and
+$\mathcal H_1,\mathcal H_2$. The new guard
+mentions only existing non-dummy colours, so it retains
+the completion hypothesis of Lemma~4.13. Explicitly, the
+first local condition forbids any vertex outside an induced
+coding wheel from being adjacent to one of its rim vertices;
+the second forbids distinct coding wheels attached freely at
+the same hub. The first condition, 2-connectivity and the wheel
+antichain imply that any distinct overlapping wheels must share
+only the hub. The second rules this out. Attach a dummy wheel
+to each vertex not yet in a complete wheel. A wheel cannot span
+a free attachment across its cut vertex, so the only new coding
+wheels are the attached dummy wheels. Decoding the hubs gives the
+guarded coloured class: the hub graph cannot contain a coding
+wheel, since a private rim vertex at one of its rim hubs would
+violate the first local condition; and any encoded forbidden
+pattern using only non-dummy colours already existed before the
+dummy attachments. This also verifies that the fully encoded
+members are cofinal in the resulting $\mathcal C_T=\Forb(F_T)$.
+A guarded coloured member encodes into $\mathcal C_T$: by
+2-connectivity a coding wheel in its encoding must lie entirely
+in one attachment or in the wheel-free base, and the antichain
+then identifies it with that attachment. This ensures the local
+constraints and makes any encoded forbidden pattern decode to
+a forbidden coloured pattern. Coloured embeddings induce pure
+graph embeddings of their encodings and, between fully encoded members, pure graph
+embeddings preserve all wheel labels and induce coloured
+embeddings of the hubs. Therefore $\mathcal C_T$ has JEP exactly
+when the guarded coloured class does.
+
+These fully encoded graphs are point-determining. Two vertices in
+different wheels are distinguished by a rim neighbor of the first:
+every vertex of a wheel has a rim neighbor, and no outside vertex
+is adjacent to a private rim vertex. Within a wheel, the hub and a
+rim vertex are distinguished by their adjacencies within that
+wheel (the hub has all rim neighbors and the rim vertex does not
+even neighbor itself). Two rim vertices have different rim
+neighborhoods: a cycle of length at least five has no two distinct
+vertices with the same pair of cyclic neighbors. Indeed, equality
+would make the two vertices and their two common neighbors a
+four-cycle inside the rim cycle, which would then have length
+four. Thus the point-determining members are cofinal in
+$\mathcal C_T$.
+
+By Proposition~\ref{transfer}, $\Forb(F_T^{\mathrm{pd}})$ has JEP
+exactly when $T$ is tileable. The class is hereditary and nonempty
+(it contains the empty graph). It is closed under arbitrary
+independent-set blow-ups: any forbidden point-determining induced
+subgraph in a blow-up would project strongly and hence injectively
+into the original graph. By \cite[Proposition~3 and Corollary~5]{BGP},
+for this class its graph sandwich language is a CSP exactly when
+the class has JEP. Thus $T\mapsto F_T^{\mathrm{pd}}$ is an
+effective many-one reduction, proving Theorem~\ref{main}.
+
+\paragraph{Verification scope.}
+Lean formalizes the quotient, the bounded point-determining
+extension, the correctness of the new obstruction compiler, and
+the joint-embedding transfer with point-determining cofinality.
+It also checks the abstract triangle argument for the tile guard.
+The guarded tiling step is proved above using Braunfeld's framework;
+it and the published sandwich/CSP characterization are not claimed
+as formalized. A standard-library Python implementation
+replays the construction on finite test cases.
+
+\begin{thebibliography}{2}
+\bibitem{BGP}
+M.~Bodirsky and S.~Guzm\'an-Pro.
+\newblock A CSP approach to Graph Sandwich Problems.
+\newblock In \emph{Proceedings of SODA 2026}, pp.~2403--2418.
+\newblock \href{https://doi.org/10.1137/1.9781611978971.85}{DOI};
+\href{https://arxiv.org/html/2510.09128v2\#S10}{authors' full text, \S10}.
+
+\bibitem{Braunfeld}
+S.~Braunfeld.
+\newblock The undecidability of joint embedding and joint homomorphism for hereditary graph classes.
+\newblock \emph{Discrete Mathematics \& Theoretical Computer Science},
+21(2), 2019.
+\newblock \href{https://doi.org/10.23638/DMTCS-21-2-9}{DOI};
+\href{https://arxiv.org/html/1903.11932\#S4}{authors' full text, \S4}.
+\end{thebibliography}
+\end{document}

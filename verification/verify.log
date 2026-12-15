@@ -1,0 +1,11 @@
+$ python3 --version
+Python 3.15.2
+$ python3 verification/verify.py
+quotient: 1100 graphs through order 5; bounded witnesses: 25587
+compiler equivalence: 13200 input/obstruction pairs
+controls: compiler accepts P3 and rejects K2 + K1 for F={I2}
+wheel decoration: 1100 base graphs, consecutive odd rims 7..15
+cofinality control: no joint witness for I2 and K2 at order <=2; 32 lift cases checked
+guard control: 7 forced spokes create W7; 7 same-type rim edges rejected
+PASS
+Exit status: 0

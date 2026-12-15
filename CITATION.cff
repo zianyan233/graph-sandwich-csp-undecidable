@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this research note or its verification artifacts, cite this version."
+type: software
+title: "Recognizing Graph Sandwich CSPs Is Undecidable"
+authors:
+  - name: "Lane 18 research contributors"
+version: "1.0.0"
+date-released: 2026-12-15
+license: MIT
+keywords:
+  - graph sandwich problem
+  - constraint satisfaction
+  - joint embedding property
+  - undecidability
+  - Lean 4

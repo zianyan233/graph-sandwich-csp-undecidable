@@ -1,0 +1,18 @@
+# Independent adversarial referee audit
+
+**Disposition: PASS on revised proof; zero unresolved mathematical gaps identified.** An independent, read-only reviewer evaluated the initial and revised proofs in separate passes. This is an internal research audit, not external peer review or venue acceptance of this answer.
+
+| Challenge | Disposition |
+| --- | --- |
+| Is the result about a fixed CSP language, or only a reduction to a CSP? | Exact language equality. Proposition 3 and Corollary 5 of the SODA source apply to the compiled hereditary, nonempty, independent-blow-up-closed class. No finite-template or connected-obstruction condition is introduced. |
+| Does shrinking or quotienting collapse vertices of the embedded forbidden graph? | On the small selected subgraph, every pair in its embedded copy has a retained separating witness. On the reverse implication, a strong map from a point-determining graph is injective. A representative section embeds the quotient as an induced subgraph. |
+| Does every JEP failure survive compilation? | Not in general. The class of all graphs of order at most two is a negative control. The proof uses point-determining cofinality and reflects joint embeddings only after passing to wheel-decorated extensions. |
+| Can a tiling-positive instance of Braunfeld's unmodified wheel construction fail JEP? | **Yes; found in audit.** For one unrestricted tile type, take one G⁰ origin on side A and seven G¹ origins on side B, each anchoring its own tile on a common induced 7-cycle. Both structures have the appropriate private coordinate witnesses, distinct associated anchors, and no triangles. Constraint (8) forces all seven hub-to-rim edges, producing a forbidden induced W₇. The separate referee regression and the packaged replay verify the configuration. |
+| Does the repair affect the negative direction or colour completion? | **Closed.** The new guard forbids edges between tiles of the same associated type. Its witnesses are bounded (at most 2i+2 vertices for type i) and non-dummy. Cross edges do not change the guard or tile associations. A new triangle would require either adjacency between two G⁰ vertices or adjacency between two tiles of the same selected type. Both are forbidden. Canonical private tile paths satisfy the guard, and finite square restrictions give a tiling by König's lemma. |
+| Does pure-graph completion introduce unintended coding wheels or new coloured patterns? | No. Two-connectivity localizes wheels to a single side of each free attachment. Existing coding wheels are free over their hubs, no distinct coding wheels share a hub, and newly added dummy copies cannot serve as non-dummy pattern witnesses. Distinct wheels give a private rim neighbor that distinguishes vertices across blocks. |
+| Is source provenance adequate? | Official SIAM publication record and the authors' accepted manuscript agree on venue. The question is §9, p. 27, third bullet in the accepted v1 manuscript; it is §10, second bullet in v2. The publisher's typeset full chapter was not accessible for direct comparison. |
+
+The referee re-read the guarded reduction and approved it, including the simple-path convention, finite-square argument, pure-graph completion and cofinality.
+
+- [Lean build and transitive axiom audit](lean/build.log): the bounded extension, compiler semantics, JEP transfer, private-block criterion and abstract triangle check passed. The coloured tiling construction, explicit wheel graphs and the imported CSP characterization are proved or cited in the paper, not modeled end to end in Lean.
+- [Deterministic Python replay](verification/verify.log): includes the cofinality and seven-spoke guard regressions. These tests are not the undecidability argument.

@@ -1,0 +1,10 @@
+/.codex-tasks/
+/lean/.lake/
+/verification/__pycache__/
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.fls
+/paper/*.fdb_latexmk
+/paper/*.synctex.gz
+.DS_Store
